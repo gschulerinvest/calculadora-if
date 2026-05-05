@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rumo à IF — Qual é o seu sonho?</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --roxo: #6C47FF;
+  --roxo-claro: #8B6BFF;
+  --roxo-fundo: #F0EDFF;
+  --roxo-borda: #DDD6FF;
+  --cinza-100: #F7F7F8;
+  --cinza-200: #EFEFEF;
+  --cinza-300: #E0E0E0;
+  --cinza-500: #9E9E9E;
+  --cinza-700: #4A4A4A;
+  --preto: #111114;
+  --branco: #FFFFFF;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', sans-serif; background: var(--branco); color: var(--preto); -webkit-font-smoothing: antialiased; }
+
+nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 22px 60px; border-bottom: 1px solid var(--cinza-200);
+}
+.logo { font-family: 'Sora', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: -0.03em; }
+.logo span { color: var(--roxo); }
+nav a { font-size: 13px; color: var(--cinza-500); text-decoration: none; font-weight: 500; }
+
+.hero { padding: 72px 60px 0; max-width: 1100px; margin: 0 auto; text-align: center; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--roxo-fundo); border: 1px solid var(--roxo-borda);
+  border-radius: 99px; padding: 5px 14px; font-size: 12px;
+  color: var(--roxo); font-weight: 500; margin-bottom: 24px; letter-spacing: 0.02em;
+}
+.hero h1 {
+  font-family: 'Sora', sans-serif; font-size: clamp(36px, 5vw, 60px);
+  font-weight: 700; line-height: 1.08; letter-spacing: -0.04em;
+  color: var(--preto); margin-bottom: 18px;
+}
+.hero h1 span { color: var(--roxo); }
+.hero-sub {
+  font-size: 16px; color: var(--cinza-500); line-height: 1.65;
+  max-width: 500px; margin: 0 auto 64px; font-weight: 400;
+}
+
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 60px 100px; }
+
+.step-label {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--cinza-500); font-weight: 600; margin-bottom: 16px;
+}
+
+/* DREAMS */
+.dreams-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 10px; margin-bottom: 16px;
+}
+.dream-btn {
+  background: var(--branco); border: 1.5px solid var(--cinza-300);
+  border-radius: 14px; padding: 18px 10px; text-align: center;
+  cursor: pointer; transition: all 0.15s; position: relative;
+}
+.dream-btn:hover { border-color: var(--roxo-claro); background: var(--roxo-fundo); }
+.dream-btn.active { border-color: var(--roxo); background: var(--roxo-fundo); }
+.dream-btn.active::after {
+  content: '✓'; position: absolute; top: 8px; right: 10px;
+  font-size: 10px; color: var(--roxo); font-weight: 700;
+}
+.dream-emoji { font-size: 24px; margin-bottom: 7px; }
+.dream-label { font-size: 12px; font-weight: 500; color: var(--cinza-700); line-height: 1.3; }
+.dream-val { font-size: 11px; color: var(--cinza-500); margin-top: 3px; }
+
+.dream-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; min-height: 12px; }
+.dream-tag {
+  display: flex; align-items: center; gap: 7px;
+  background: var(--roxo-fundo); border: 1px solid var(--roxo-borda);
+  border-radius: 8px; padding: 6px 12px; font-size: 12px;
+  font-weight: 500; color: var(--roxo);
+}
+.dream-tag .rm { cursor: pointer; opacity: 0.5; font-size: 15px; line-height: 1; }
+.dream-tag .rm:hover { opacity: 1; }
+
+/* SLIDERS */
+.sliders-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 48px; }
+.slider-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+.slider-lbl { font-size: 12px; font-weight: 600; color: var(--cinza-700); text-transform: uppercase; letter-spacing: 0.05em; }
+.slider-val { font-family: 'Sora', sans-serif; font-size: 20px; font-weight: 700; color: var(--roxo); letter-spacing: -0.02em; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 3px; background: var(--cinza-300); border-radius: 99px; outline: none; cursor: pointer; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--roxo); cursor: pointer; border: 3px solid var(--branco); box-shadow: 0 0 0 1.5px var(--roxo); transition: transform 0.15s; }
+input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+.slider-hints { display: flex; justify-content: space-between; font-size: 10px; color: var(--cinza-500); margin-top: 6px; }
+
+/* CENARIOS */
+.cenarios-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 48px; }
+.cenario {
+  border-radius: 16px; padding: 24px 20px;
+  border: 1.5px solid var(--cinza-200);
+  position: relative; overflow: hidden;
+  transition: border-color 0.15s;
+}
+.cenario::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 3px; border-radius: 16px 16px 0 0;
+}
+.c1::before { background: var(--cinza-300); }
+.c2::before { background: var(--roxo); }
+.c3::before { background: var(--preto); }
+.c2 { border-color: var(--roxo-borda); background: var(--roxo-fundo); }
+
+.c-badge { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cinza-500); margin-bottom: 14px; display: block; }
+.c2 .c-badge { color: var(--roxo); }
+.c3 .c-badge { color: var(--preto); }
+
+.c-desc { font-size: 12px; color: var(--cinza-500); line-height: 1.5; margin-bottom: 18px; }
+.c2 .c-desc { color: #7A5FCC; }
+
+.c-meta { font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 700; color: var(--preto); letter-spacing: -0.03em; }
+.c2 .c-meta { color: var(--roxo); }
+.c-meta-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cinza-500); font-weight: 600; margin-bottom: 16px; margin-top: 2px; }
+
+.c-row { display: flex; justify-content: space-between; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--cinza-200); }
+.c2 .c-row { border-color: var(--roxo-borda); }
+.c-row-lbl { font-size: 11px; color: var(--cinza-500); }
+.c-row-val { font-size: 13px; font-weight: 600; color: var(--preto); font-family: 'Sora', sans-serif; }
+.c2 .c-row-val { color: var(--roxo); }
+
+.rec-badge {
+  position: absolute; top: 12px; right: 12px;
+  background: var(--roxo); color: #fff; font-size: 9px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 99px;
+}
+
+/* CHART */
+.chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.chart-title-txt { font-size: 13px; font-weight: 600; color: var(--cinza-700); }
+.chart-legend { display: flex; gap: 16px; }
+.leg-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--cinza-500); }
+.leg-line { width: 20px; height: 2px; border-radius: 99px; }
+.chart-wrap { background: var(--cinza-100); border-radius: 16px; padding: 28px 20px 16px; border: 1px solid var(--cinza-200); margin-bottom: 48px; }
+
+/* EMAIL */
+.email-box { background: var(--preto); border-radius: 20px; padding: 48px; text-align: center; }
+.email-box h2 { font-family: 'Sora', sans-serif; font-size: 26px; font-weight: 700; color: var(--branco); letter-spacing: -0.03em; margin-bottom: 10px; }
+.email-box p { font-size: 14px; color: rgba(255,255,255,0.4); margin-bottom: 28px; line-height: 1.6; }
+.email-row { display: flex; gap: 10px; max-width: 440px; margin: 0 auto; }
+.email-input {
+  flex: 1; padding: 13px 18px; background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12); border-radius: 10px;
+  font-size: 14px; color: var(--branco); font-family: 'Inter', sans-serif;
+  outline: none; transition: border-color 0.2s;
+}
+.email-input::placeholder { color: rgba(255,255,255,0.28); }
+.email-input:focus { border-color: var(--roxo-claro); }
+.email-btn {
+  padding: 13px 22px; background: var(--roxo); color: var(--branco);
+  border: none; border-radius: 10px; font-size: 14px; font-weight: 600;
+  font-family: 'Inter', sans-serif; cursor: pointer; transition: background 0.15s; white-space: nowrap;
+}
+.email-btn:hover { background: var(--roxo-claro); }
+.email-ok { display: none; margin-top: 14px; font-size: 13px; color: #A78BFF; }
+
+footer { padding: 28px 60px; border-top: 1px solid var(--cinza-200); display: flex; justify-content: space-between; }
+footer p { font-size: 12px; color: var(--cinza-500); }
+
+@media (max-width: 768px) {
+  nav, .hero, .wrap, footer { padding-left: 20px; padding-right: 20px; }
+  .hero { padding-top: 48px; }
+  .dreams-grid { grid-template-columns: repeat(2, 1fr); }
+  .sliders-grid { grid-template-columns: 1fr; }
+  .cenarios-row { grid-template-columns: 1fr; }
+  .email-row { flex-direction: column; }
+  footer { flex-direction: column; gap: 8px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">rumo<span>.</span>if</div>
+  <a href="#">O que é IF?</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">✦ Calculadora gratuita</div>
+  <h1>Quais são os seus <span>sonhos?</span></h1>
+  <p class="hero-sub">Selecione o que você quer conquistar na vida. Veja quanto precisa acumular e em quanto tempo chega lá.</p>
+</section>
+
+<div class="wrap">
+
+  <!-- STEP 1 -->
+  <div class="step-label">1 — Selecione seus sonhos</div>
+  <div class="dreams-grid">
+    <div class="dream-btn" onclick="toggleDream(this,'🏠','Casa própria',350000)">
+      <div class="dream-emoji">🏠</div>
+      <div class="dream-label">Casa própria</div>
+      <div class="dream-val">~R$ 350k</div>
+    </div>
+    <div class="dream-btn" onclick="toggleDream(this,'🚗','Carro novo',120000)">
+      <div class="dream-emoji">🚗</div>
+      <div class="dream-label">Carro novo</div>
+      <div class="dream-val">~R$ 120k</div>
+    </div>
+    <div class="dream-btn" onclick="toggleDream(this,'✈️','Viagem dos sonhos',30000)">
+      <div class="dream-emoji">✈️</div>
+      <div class="dream-label">Viagem dos sonhos</div>
+      <div class="dream-val">~R$ 30k</div>
+    </div>
+    <div class="dream-btn" onclick="toggleDream(this,'📚','MBA / Pós',80000)">
+      <div class="dream-emoji">📚</div>
+      <div class="dream-label">MBA / Pós</div>
+      <div class="dream-val">~R$ 80k</div>
+    </div>
+    <div class="dream-btn" onclick="toggleDream(this,'👶','Filhos',200000)">
+      <div class="dream-emoji">👶</div>
+      <div class="dream-label">Filhos</div>
+      <div class="dream-val">~R$ 200k</div>
+    </div>
+    <div class="dream-btn" onclick="toggleDream(this,'💼','Abrir negócio',150000)">
+      <div class="dream-emoji">💼</div>
+      <div class="dream-label">Abrir negócio</div>
+      <div class="dream-val">~R$ 150k</div>
+    </div>
+    <div class="dream-btn" onclick="toggleDream(this,'🌍','Morar fora',250000)">
+      <div class="dream-emoji">🌍</div>
+      <div class="dream-label">Morar fora</div>
+      <div class="dream-val">~R$ 250k</div>
+    </div>
+    <div class="dream-btn" onclick="toggleDream(this,'🏖️','Aposentadoria antecipada',0)">
+      <div class="dream-emoji">🏖️</div>
+      <div class="dream-label">Aposentadoria antecipada</div>
+      <div class="dream-val">Só a renda</div>
+    </div>
+  </div>
+  <div class="dream-tags" id="dream-tags"></div>
+
+  <!-- STEP 2 -->
+  <div class="step-label">2 — Suas informações</div>
+  <div class="sliders-grid">
+    <div>
+      <div class="slider-top">
+        <span class="slider-lbl">Patrimônio atual</span>
+        <span class="slider-val" id="v-pat">R$ 50k</span>
+      </div>
+      <input type="range" min="0" max="2000000" step="5000" value="50000" oninput="sl('pat',this.value)">
+      <div class="slider-hints"><span>R$ 0</span><span>R$ 2M</span></div>
+    </div>
+    <div>
+      <div class="slider-top">
+        <span class="slider-lbl">Aporte mensal</span>
+        <span class="slider-val" id="v-aporte">R$ 1.500</span>
+      </div>
+      <input type="range" min="200" max="30000" step="200" value="1500" oninput="sl('aporte',this.value)">
+      <div class="slider-hints"><span>R$ 200</span><span>R$ 30k</span></div>
+    </div>
+    <div>
+      <div class="slider-top">
+        <span class="slider-lbl">Rentabilidade anual</span>
+        <span class="slider-val" id="v-taxa">10,0% a.a.</span>
+      </div>
+      <input type="range" min="4" max="18" step="0.5" value="10" oninput="sl('taxa',this.value)">
+      <div class="slider-hints"><span>4% — Conservador</span><span>18% — Arrojado</span></div>
+    </div>
+    <div>
+      <div class="slider-top">
+        <span class="slider-lbl">Renda mensal desejada na IF</span>
+        <span class="slider-val" id="v-renda">R$ 8k</span>
+      </div>
+      <input type="range" min="1000" max="50000" step="500" value="8000" oninput="sl('renda',this.value)">
+      <div class="slider-hints"><span>R$ 1k</span><span>R$ 50k</span></div>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step-label">3 — Seus cenários</div>
+  <div class="cenarios-row" id="cenarios"></div>
+
+  <!-- CHART -->
+  <div class="chart-header">
+    <div class="chart-title-txt">Evolução do patrimônio ao longo dos anos</div>
+    <div class="chart-legend">
+      <div class="leg-item"><div class="leg-line" style="background:var(--roxo);"></div>Patrimônio</div>
+      <div class="leg-item"><div class="leg-line" style="background:var(--cinza-500);opacity:0.5;"></div>Meta</div>
+    </div>
+  </div>
+  <div class="chart-wrap">
+    <canvas id="chart" height="260"></canvas>
+  </div>
+
+  <!-- EMAIL -->
+  <div class="email-box">
+    <h2>Quer um plano personalizado?</h2>
+    <p>Receba gratuitamente uma análise com os melhores investimentos para o seu perfil e seus sonhos.</p>
+    <div class="email-row">
+      <input class="email-input" type="email" placeholder="seu@email.com.br" id="email-field">
+      <button class="email-btn" onclick="submitEmail()">Receber análise</button>
+    </div>
+    <p class="email-ok" id="email-ok">✓ Recebido! Entraremos em contato em breve.</p>
+  </div>
+
+</div>
+
+<footer>
+  <p>rumo.if · Estimativas baseadas em rentabilidade constante. Não constitui recomendação de investimento.</p>
+  <p>Gratuito · Sem cadastro</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const state = { pat: 50000, aporte: 1500, taxa: 10, renda: 8000 };
+const dreams = {};
+let chart = null;
+
+function fmt(v) {
+  if (v >= 1000000) return 'R$\u00a0' + (v/1000000).toFixed(1).replace('.',',') + 'M';
+  if (v >= 1000) return 'R$\u00a0' + Math.round(v/1000) + 'k';
+  return 'R$\u00a0' + Math.round(v).toLocaleString('pt-BR');
+}
+
+function sl(f, v) {
+  state[f] = +v;
+  const map = { pat: 'v-pat', aporte: 'v-aporte', renda: 'v-renda' };
+  if (f === 'taxa') document.getElementById('v-taxa').textContent = (+v).toFixed(1) + '% a.a.';
+  else document.getElementById(map[f]).textContent = fmt(+v);
+  recalc();
+}
+
+function toggleDream(el, emoji, name, val) {
+  el.classList.toggle('active');
+  if (dreams[name]) delete dreams[name];
+  else dreams[name] = { emoji, val };
+  renderTags();
+  recalc();
+}
+
+function renderTags() {
+  const c = document.getElementById('dream-tags');
+  c.innerHTML = Object.entries(dreams).map(([name, d]) =>
+    `<div class="dream-tag">
+      <span>${d.emoji} ${name}${d.val > 0 ? ' · ' + fmt(d.val) : ''}</span>
+      <span class="rm" onclick="removeDream('${name}')">×</span>
+    </div>`
+  ).join('');
+}
+
+function removeDream(name) {
+  delete dreams[name];
+  document.querySelectorAll('.dream-btn').forEach(b => {
+    if (b.querySelector('.dream-label').textContent === name) b.classList.remove('active');
+  });
+  renderTags();
+  recalc();
+}
+
+function dreamTotal() {
+  return Object.values(dreams).reduce((s, d) => s + d.val, 0);
+}
+
+function metaIF() {
+  // Regra dos 4%: patrimônio = renda_anual / 0.04
+  return (state.renda * 12) / 0.04;
+}
+
+function calcMeses(meta) {
+  if (meta <= state.pat) return { meses: 0, totalAp: state.pat };
+  const tm = Math.pow(1 + state.taxa / 100, 1/12) - 1;
+  let p = state.pat, m = 0, ap = state.pat;
+  while (p < meta && m < 720) { p = p * (1 + tm) + state.aporte; ap += state.aporte; m++; }
+  return { meses: m, totalAp: ap, finalPat: p };
+}
+
+function recalc() {
+  const mIF = metaIF();
+  const dTotal = dreamTotal();
+  const anoAtual = new Date().getFullYear();
+
+  const configs = [
+    {
+      cls: 'c1', badge: 'Cenário 1',
+      desc: 'Apenas a renda mensal desejada. Sem considerar sonhos específicos.',
+      meta: mIF
+    },
+    {
+      cls: 'c2', badge: 'Cenário 2', rec: true,
+      desc: 'Renda mensal + todos os seus sonhos selecionados acima.',
+      meta: mIF + dTotal
+    },
+    {
+      cls: 'c3', badge: 'Cenário 3',
+      desc: 'Sonhos + renda com folga de 20% para imprevistos.',
+      meta: mIF + dTotal * 1.2
+    },
+  ];
+
+  document.getElementById('cenarios').innerHTML = configs.map(c => {
+    const { meses, totalAp } = calcMeses(c.meta);
+    const anos = Math.floor(meses / 12);
+    const anoIF = anoAtual + anos;
+    const rendimentos = Math.max(0, c.meta - totalAp);
+    return `<div class="cenario ${c.cls}">
+      ${c.rec ? '<div class="rec-badge">Recomendado</div>' : ''}
+      <span class="c-badge">${c.badge}</span>
+      <div class="c-meta">${fmt(c.meta)}</div>
+      <div class="c-meta-lbl">Meta de patrimônio</div>
+      <p class="c-desc">${c.desc}</p>
+      <div class="c-row"><span class="c-row-lbl">Data da IF</span><span class="c-row-val">${anoIF}</span></div>
+      <div class="c-row"><span class="c-row-lbl">Tempo restante</span><span class="c-row-val">${anos} anos</span></div>
+      <div class="c-row"><span class="c-row-lbl">Renda na IF</span><span class="c-row-val">${fmt(state.renda)}/mês</span></div>
+      <div class="c-row"><span class="c-row-lbl">Rendimentos</span><span class="c-row-val">${fmt(rendimentos)}</span></div>
+    </div>`;
+  }).join('');
+
+  updateChart(mIF, mIF + dTotal);
+}
+
+function updateChart(meta1, meta2) {
+  const tm = Math.pow(1 + state.taxa / 100, 1/12) - 1;
+  const { meses } = calcMeses(meta2);
+  const anosTotal = Math.min(Math.ceil(meses / 12) + 3, 45);
+  const anoAtual = new Date().getFullYear();
+
+  const labels = [], pat = [], metaLine = [];
+  let p = state.pat;
+  for (let a = 0; a <= anosTotal; a++) {
+    labels.push(anoAtual + a);
+    pat.push(Math.round(p));
+    metaLine.push(Math.round(meta2));
+    for (let m = 0; m < 12; m++) p = p * (1 + tm) + state.aporte;
+  }
+
+  if (chart) chart.destroy();
+  const ctx = document.getElementById('chart').getContext('2d');
+  const grad = ctx.createLinearGradient(0, 0, 0, 260);
+  grad.addColorStop(0, 'rgba(108,71,255,0.14)');
+  grad.addColorStop(1, 'rgba(108,71,255,0)');
+
+  chart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [
+        {
+          data: pat, borderColor: '#6C47FF', borderWidth: 2.5,
+          fill: true, backgroundColor: grad, tension: 0.4, pointRadius: 0,
+        },
+        {
+          data: metaLine, borderColor: '#9E9E9E', borderWidth: 1.5,
+          borderDash: [6, 4], fill: false, tension: 0, pointRadius: 0,
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: c => ' ' + fmt(c.raw) } }
+      },
+      scales: {
+        x: {
+          grid: { display: false },
+          ticks: { font: { size: 11, family: 'Inter' }, color: '#9E9E9E', maxTicksLimit: 9 }
+        },
+        y: {
+          grid: { color: 'rgba(0,0,0,0.04)' },
+          ticks: {
+            font: { size: 11, family: 'Inter' }, color: '#9E9E9E',
+            callback: v => v >= 1000000 ? (v/1000000).toFixed(1)+'M' : v >= 1000 ? (v/1000)+'k' : v
+          }
+        }
+      }
+    }
+  });
+}
+
+function submitEmail() {
+  const v = document.getElementById('email-field').value;
+  if (!v.includes('@')) return;
+  document.getElementById('email-field').value = '';
+  document.getElementById('email-ok').style.display = 'block';
+}
+
+recalc();
+</script>
+</body>
+</html>
